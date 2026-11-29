@@ -1,0 +1,71 @@
+#!/sbin/sh
+##############################################################
+# KernelSU / Magisk 通用模块安装脚本
+##############################################################
+
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+
+mount -o rw,remount /data 2>/dev/null
+mkdir -p /dev/tmp
+rm -rf /dev/tmp/* 2>/dev/null
+mkdir -p /dev/tmp/mods
+
+# 解压模块内容
+cd /dev/tmp/mods
+unzip -o "$ZIPFILE" >/dev/null 2>&1
+
+# 校验
+if [ ! -f module.prop ]; then
+  abort "! 模块缺少 module.prop"
+fi
+
+# 确定安装目录
+if [ -d /data/adb/modules ]; then
+  MODPATH=/data/adb/modules/device_spoof
+else
+  mkdir -p /data/adb/modules
+  MODPATH=/data/adb/modules/device_spoof
+fi
+
+rm -rf "$MODPATH"
+mkdir -p "$MODPATH"
+
+# 复制文件（跳过 META-INF）
+cp -af module.prop "$MODPATH/module.prop"
+cp -af post-fs-data.sh "$MODPATH/post-fs-data.sh" 2>/dev/null
+cp -af service.sh "$MODPATH/service.sh" 2>/dev/null
+cp -af uninstall.sh "$MODPATH/uninstall.sh" 2>/dev/null
+cp -af spoof.conf "$MODPATH/spoof.conf" 2>/dev/null
+
+# 权限
+set_perm() {
+  chown $1:$2 "$3" 2>/dev/null
+  chmod $4 "$3" 2>/dev/null
+}
+set_perm 0 0 "$MODPATH/module.prop" 0644
+set_perm 0 0 "$MODPATH/post-fs-data.sh" 0755
+set_perm 0 0 "$MODPATH/service.sh" 0755
+set_perm 0 0 "$MODPATH/uninstall.sh" 0755
+set_perm 0 0 "$MODPATH/spoof.conf" 0644
+
+# 清除卸载标记
+rm -f "$MODPATH/remove" "$MODPATH/disable" 2>/dev/null
+
+ui_print " "
+ui_print "**************************************"
+ui_print "  PUBG 120Hz Device Spoof"
+ui_print "  伪装目标: 红魔 11 Pro+ (NX809J)"
+ui_print "**************************************"
+ui_print " "
+ui_print "- 纯内存属性修改，不写分区"
+ui_print "- 重启后自动还原"
+ui_print "- 在 KernelSU 中启用后软重启生效"
+ui_print " "
+ui_print "- 卸载模块即可完全恢复"
+ui_print " "
+
+cd /
+rm -rf /dev/tmp
+exit 0
