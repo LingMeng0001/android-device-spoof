@@ -9,6 +9,10 @@
 
 > ⚠️ **本仓库是简化开源版，仅修改 3 个核心属性。** 完整功能版（8 分区副本 + 指纹同步 + 多机型配置）见 [Releases](../../releases)。
 
+
+> ⚠️ **装之前先备份原厂参数。** 本模块会改写设备属性，卸载后如果不显式还原，`ro.build.display.id` 等值可能残留。
+> 请先运行配套工具 [android-spoof-restore](https://github.com/LingMeng0001/android-spoof-restore) 的 `backup_props.sh`。
+
 ---
 
 ## 一、它能做什么
