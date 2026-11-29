@@ -1,0 +1,6 @@
+id=device_spoof
+name=Device Spoof (Lite)
+version=v1.0
+versionCode=1
+author=LM
+description=轻量级机型伪装模块。通过 resetprop 在内存中重写 ro.product.* 与指纹属性，不写入任何分区，重启自动还原。仅修改 3 个核心属性，适合研究学习。开发基准为 KernelSU LKM 模式（内核漏洞提权获取的临时 Root）。
