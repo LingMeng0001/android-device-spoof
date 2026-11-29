@@ -142,4 +142,4 @@ device_spoof/
 
 | 项目 | 说明 |
 |---|---|
-| [mem_recycle](https://github.com/LingMeng0001/mem_recycle) | 内存回收模块，同属 KernelSU LKM 提权系列 |
+| [mem_recycle](https://github.com/LingMeng0001/android-memory-recycle) | 内存回收模块，同属 KernelSU LKM 提权系列 |
